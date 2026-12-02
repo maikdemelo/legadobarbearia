@@ -25,3 +25,19 @@ Critérios para a implementação:
 - Feedback de hover e foco visível, com transições suaves que respeitem a preferência por movimento reduzido.
 - Layout mobile-first sem rolagem horizontal.
 - Alterações concentradas em 1–3 arquivos de maior impacto visual, preservando funcionalidades, rotas e dados.
+
+## Tabela CRUD
+
+Implementação pendente: os arquivos disponíveis não contêm componentes, esquema de dados ou queries. Para implementar preservando a integração existente, disponibilizar a página da listagem, os hooks/serviços de consulta e mutação, os tipos dos registros e os componentes de formulário utilizados.
+
+Estrutura prevista:
+
+- Barra superior responsiva com busca identificada por label, filtro por status e botão “Novo Registro”. Os campos pesquisáveis e as opções de status devem corresponder ao modelo existente.
+- Tabela com cabeçalhos claros, badges de status com texto e menu de ações “Editar” e “Excluir” por registro. Em telas pequenas, manter a rolagem horizontal restrita ao contêiner da tabela.
+- Modal ou drawer compartilhado entre criação e edição, com campos e validações do projeto, preenchimento dos valores atuais na edição e botões “Cancelar” e “Salvar”.
+- Confirmação antes da exclusão, identificando o registro selecionado.
+- Estados de carregamento, lista vazia, busca sem resultados e erro com possibilidade de tentar novamente.
+- Durante mutações, impedir envios duplicados; em caso de erro, preservar os valores preenchidos. Após sucesso, atualizar a listagem usando o mecanismo de consulta existente.
+- Navegação por teclado, foco visível, nomes acessíveis para ações e retorno do foco ao fechar o modal/drawer.
+
+Não criar tabelas, colunas, status ou queries presumidos. A implementação deve reutilizar as permissões, filtros, paginação e integrações existentes.
