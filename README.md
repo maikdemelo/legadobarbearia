@@ -1,5 +1,19 @@
 # legadobarbearia
 
+## Auditoria de segurança
+
+Escopo analisado: `README.md` e `CNAME`. Não foram identificadas chaves secretas aparentes nesses arquivos. O domínio público em `CNAME` não constitui um segredo.
+
+Não há código de frontend, backend, configuração Supabase ou políticas SQL no material fornecido. Portanto, exposição de segredos no client-side, XSS, validação de entradas e isolamento de dados por RLS permanecem **não verificados**. Nenhuma vulnerabilidade crítica foi confirmada ou corrigida; esta análise não atesta a segurança da aplicação.
+
+Para concluir a auditoria e aplicar correções preservando os fluxos ativos, disponibilizar:
+
+- Código do frontend e backend, manifesto de dependências e arquivo de lock para verificar uso de credenciais, renderização de conteúdo e validação nas fronteiras de entrada.
+- Caso exista Supabase: cliente de integração, queries, migrations, funções e políticas RLS, incluindo Storage, para verificar permissões e isolamento por usuário autenticado.
+- Nomes das variáveis de ambiente com valores ocultados; não incluir credenciais reais.
+
+As correções deverão ser validadas nos fluxos existentes e, quando houver dados privados, com dois usuários distintos e acesso não autenticado, cobrindo leitura, criação, alteração e exclusão.
+
 ## Refinamento visual
 
 O conteúdo disponibilizado contém apenas este README e o CNAME. Para aplicar o refinamento visual preservando funcionalidades, rotas e dados, é necessário disponibilizar os componentes e estilos existentes do frontend.
