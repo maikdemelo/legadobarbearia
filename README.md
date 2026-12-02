@@ -41,3 +41,17 @@ Estrutura prevista:
 - Navegação por teclado, foco visível, nomes acessíveis para ações e retorno do foco ao fechar o modal/drawer.
 
 Não criar tabelas, colunas, status ou queries presumidos. A implementação deve reutilizar as permissões, filtros, paginação e integrações existentes.
+
+## Desempenho e estabilidade
+
+Otimização pendente: apenas `README.md` e `CNAME` foram disponibilizados; não há código executável para avaliar re-renders, cálculos, efeitos, listeners ou tratamento de erros. Nenhuma otimização da aplicação foi aplicada ou validada.
+
+Para executar alterações preservando o comportamento, disponibilizar os componentes e hooks utilizados, serviços de acesso a dados, tipos TypeScript, manifesto de dependências, arquivo de lock e testes existentes.
+
+Critérios para a implementação:
+
+- Identificar renderizações e cálculos custosos antes de aplicar memoização; remover código morto somente após verificar referências e efeitos colaterais.
+- Garantir estados de carregamento e erro nas operações assíncronas, preservando os contratos e o comportamento existente.
+- Limpar listeners, timers e subscriptions nos efeitos; impedir que respostas obsoletas sobrescrevam o estado atual.
+- Preservar contratos TypeScript, permissões e validações de segurança, sem adicionar dependências pesadas.
+- Validar as mudanças com as verificações de tipos e testes disponíveis, além de comparar os fluxos afetados e as medições de desempenho antes e depois.
